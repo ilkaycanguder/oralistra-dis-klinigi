@@ -50,7 +50,7 @@
 1. **Repoyu klonla**
 
 ```bash
-git clone https://github.com/your-username/oralistra-dis-klinigi.git
+git clone https://github.com/ilkaycanguder/oralistra-dis-klinigi.git
 cd oralistra-dis-klinigi
 ```
 
