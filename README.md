@@ -27,8 +27,8 @@
 
 ## 📸 Ekran Görüntüleri
 
-![Hero](/assets/screenshots/hero.png)
-![Prices](/assets/screenshoots/services.png)
+![Hero](./assets/screenshots/hero.png)
+![Prices](./assets/screenshoots/services.png)
 ![Company](./assets/screenshoots/company.png)
 ![Form](./assets/screenshoots/form.png)
 ![Chatbot](./assets/screenshoots/chatbot.png)
