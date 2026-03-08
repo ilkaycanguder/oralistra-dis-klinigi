@@ -1,0 +1,324 @@
+{
+  "name": "Randevu Onay ve Hatırlatma",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "randevu",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "65da7668-4bcb-4c82-804e-f71a74d84f57",
+      "name": "Webhook",
+      "webhookId": "b93200ad-c308-4ea7-876d-0a62312f2689"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email }} ",
+        "subject": "✅ Randevunuz Onaylandı – Oralistra Diş Kliniği",
+        "message": "=<!DOCTYPE html> <html lang=\"tr\"> <head><meta charset=\"UTF-8\"/></head> <body style=\"margin:0;padding:0;background-color:#F1F5F9;font-family:'Helvetica Neue',Arial,sans-serif;\">   <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding:40px 20px;\">     <tr><td align=\"center\">       <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;width:100%;\">          <!-- HEADER -->         <tr>           <td style=\"background-color:#0F2D52;border-radius:16px 16px 0 0;padding:36px 40px;text-align:center;\">             <p style=\"margin:0;font-size:32px;\">🦷</p>             <h1 style=\"margin:8px 0 4px;color:#FFFFFF;font-size:22px;font-weight:700;\">               Oralistra Diş Kliniği             </h1>             <p style=\"margin:0;color:#93C5FD;font-size:13px;letter-spacing:1px;text-transform:uppercase;\">               Randevu Onayı             </p>           </td>         </tr>          <!-- BODY -->         <tr>           <td style=\"background:#FFFFFF;padding:36px 40px;\">             <h2 style=\"margin:0 0 8px;color:#16A34A;font-size:20px;\">✅ Randevunuz Alındı!</h2>             <p style=\"margin:0 0 24px;color:#475569;font-size:15px;line-height:1.6;\">               Merhaba <strong>{{ $json.body.fullName }}</strong>,<br/>               Randevu talebiniz başarıyla oluşturuldu. Detaylarınızı aşağıda bulabilirsiniz.             </p>              <!-- Hizmet -->             <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-bottom:12px;\">               <tr>                 <td style=\"background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#3B82F6;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">🦷 Hizmet</p>                   <p style=\"margin:0;color:#1E40AF;font-size:15px;font-weight:700;\">{{ $json.body.serviceType }}</p>                 </td>               </tr>             </table>              <!-- Tarih & Saat -->             <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-bottom:12px;\">               <tr>                 <td width=\"48%\" style=\"background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#16A34A;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">📅 Tarih</p>                   <p style=\"margin:0;color:#14532D;font-size:15px;font-weight:700;\">{{ $json.body.date }}</p>                 </td>                 <td width=\"4%\"></td>                 <td width=\"48%\" style=\"background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#16A34A;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">🕐 Saat</p>                   <p style=\"margin:0;color:#14532D;font-size:15px;font-weight:700;\">{{ $json.body.time }}</p>                 </td>               </tr>             </table>              <!-- Bilgi Notu -->             <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">               <tr>                 <td style=\"background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0;color:#78350F;font-size:13px;line-height:1.6;\">                     📞 Randevunuzu netleştirmek için sizi en kısa sürede arayacağız.<br/>                     Sorularınız için: <strong>0 (212) 555 00 00</strong>                   </p>                 </td>               </tr>             </table>           </td>         </tr>          <!-- FOOTER -->         <tr>           <td style=\"background:#F8FAFC;border:1px solid #E2E8F0;border-radius:0 0 16px 16px;padding:24px 40px;text-align:center;\">             <p style=\"margin:0 0 4px;color:#64748B;font-size:13px;\">               Bu mail <strong>Oralistra Diş Kliniği</strong> randevu sistemi tarafından otomatik gönderilmiştir.             </p>             <p style=\"margin:0;color:#94A3B8;font-size:12px;\">               © 2026 Oralistra Diş Kliniği — Tüm hakları saklıdır.             </p>           </td>         </tr>        </table>     </td></tr>   </table> </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        0
+      ],
+      "id": "874154a9-77c4-444f-bfbd-b2f5bf1f8de4",
+      "name": "Send a message1",
+      "webhookId": "93ec1bf2-5247-4b20-94c1-65998b99f591",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "r3a1JeRPqX1WxlxQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1SwoWz9Idd7fVCmxGvetYLolozs3vXzhI7xStHtKvBlM/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sayfa1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SwoWz9Idd7fVCmxGvetYLolozs3vXzhI7xStHtKvBlM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fullName": "={{ $('Webhook').item.json.body.fullName }}",
+            "phone": "={{ $('Webhook').item.json.body.phone }}",
+            "email": "={{ $('Webhook').item.json.body.email }}",
+            "serviceType": "={{ $('Webhook').item.json.body.serviceType }}",
+            "date": "={{ $('Webhook').item.json.body.date }}",
+            "time": "={{ $('Webhook').item.json.body.time }}",
+            "note": "={{ $('Webhook').item.json.body.note }}",
+            "olusturulmaTarihi": "={{ $('Webhook').item.json.body.olusturmaTarihi }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fullName",
+              "displayName": "fullName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serviceType",
+              "displayName": "serviceType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "olusturulmaTarihi",
+              "displayName": "olusturulmaTarihi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        0
+      ],
+      "id": "27e2eaca-f16f-449b-b656-f221c004fce7",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1ZV8DMHoJavWmxtF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "32609f28-6f52-4626-ab16-9231f783aa2d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1SwoWz9Idd7fVCmxGvetYLolozs3vXzhI7xStHtKvBlM/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sayfa1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SwoWz9Idd7fVCmxGvetYLolozs3vXzhI7xStHtKvBlM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        0
+      ],
+      "id": "fe833e79-7fd8-43c0-b693-f01103822897",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1ZV8DMHoJavWmxtF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date();\nconst tomorrow = new Date(today);\ntomorrow.setDate(tomorrow.getDate() + 1);\nconst tomorrowStr = tomorrow.toISOString().split('T')[0];\n\nreturn items.filter(item => {\n  return item.json.date === tomorrowStr;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        0
+      ],
+      "id": "4d0e53a5-0928-4292-97b7-a88593c70bec",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "🦷 Yarınki Randevunuzu Unutmayın!",
+        "message": "=<!DOCTYPE html> <html lang=\"tr\"> <head><meta charset=\"UTF-8\"/></head> <body style=\"margin:0;padding:0;background-color:#F1F5F9;font-family:'Helvetica Neue',Arial,sans-serif;\">   <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding:40px 20px;\">     <tr><td align=\"center\">       <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;width:100%;\">          <tr>           <td style=\"background-color:#0F2D52;border-radius:16px 16px 0 0;padding:36px 40px;text-align:center;\">             <p style=\"margin:0;font-size:32px;\">🦷</p>             <h1 style=\"margin:8px 0 4px;color:#FFFFFF;font-size:22px;font-weight:700;\">Oralistra Diş Kliniği</h1>             <p style=\"margin:0;color:#93C5FD;font-size:13px;letter-spacing:1px;text-transform:uppercase;\">Randevu Hatırlatma</p>           </td>         </tr>          <tr>           <td style=\"background:#FFFFFF;padding:36px 40px;\">             <h2 style=\"margin:0 0 8px;color:#0F2D52;font-size:20px;\">⏰ Yarın Randevunuz Var!</h2>             <p style=\"margin:0 0 24px;color:#475569;font-size:15px;line-height:1.6;\">               Merhaba <strong>{{ $json.fullName }}</strong>,<br/>               Yarınki randevunuzu hatırlatmak istedik.             </p>              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-bottom:12px;\">               <tr>                 <td style=\"background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#3B82F6;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">🦷 Hizmet</p>                   <p style=\"margin:0;color:#1E40AF;font-size:15px;font-weight:700;\">{{ $json.serviceType }}</p>                 </td>               </tr>             </table>              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-bottom:12px;\">               <tr>                 <td width=\"48%\" style=\"background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#16A34A;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">📅 Tarih</p>                   <p style=\"margin:0;color:#14532D;font-size:15px;font-weight:700;\">{{ $json.date }}</p>                 </td>                 <td width=\"4%\"></td>                 <td width=\"48%\" style=\"background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0 0 3px;color:#16A34A;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;\">🕐 Saat</p>                   <p style=\"margin:0;color:#14532D;font-size:15px;font-weight:700;\">{{ $json.time }}</p>                 </td>               </tr>             </table>              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">               <tr>                 <td style=\"background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:14px 18px;\">                   <p style=\"margin:0;color:#78350F;font-size:13px;line-height:1.6;\">                     📞 Randevunuzu iptal etmek veya değiştirmek için:<br/>                     <strong>0 (212) 555 00 00</strong>                   </p>                 </td>               </tr>             </table>           </td>         </tr>          <tr>           <td style=\"background:#F8FAFC;border:1px solid #E2E8F0;border-radius:0 0 16px 16px;padding:24px 40px;text-align:center;\">             <p style=\"margin:0;color:#94A3B8;font-size:12px;\">© 2026 Oralistra Diş Kliniği — Tüm hakları saklıdır.</p>           </td>         </tr>        </table>     </td></tr>   </table> </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "92a63207-6920-41c7-ae3a-cacd9396a2f4",
+      "name": "Send a message",
+      "webhookId": "72c12c73-89f7-4c95-b90f-b4412ce4214a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "r3a1JeRPqX1WxlxQ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "933e945e-02cc-4125-ac68-2edecb90e12f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e2f2ccd2fb46477fc246ed2d3b9cea3eac7cb914f6dcdca65af7a9212908354e"
+  },
+  "id": "1bUrTlUnhInMLkbg",
+  "tags": []
+}
